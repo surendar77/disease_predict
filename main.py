@@ -1,0 +1,15 @@
+from fastapi import FastAPI,HTTPException
+from predit import predict_heart_disease
+
+app=FastAPI()
+
+@app.post("/heart")
+def heart_predict(features: list[float]):
+    try:
+        risk = predict_heart_disease(features)
+        return {"risk_score": risk}
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=str(e))
+    
+    
+
